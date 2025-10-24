@@ -218,14 +218,14 @@ class VideoMultiScaleMaskedTransformerDecoder(nn.Module):
             # Do not warn if train from scratch
             scratch = True
             logger = logging.getLogger(__name__)
-            for k in list(state_dict.keys()):
-                newk = k
-                if "static_query" in k:
-                    newk = k.replace("static_query", "query_feat")
-                if newk != k:
-                    state_dict[newk] = state_dict[k]
-                    del state_dict[k]
-                    scratch = False
+            # for k in list(state_dict.keys()):
+            #     newk = k
+            #     if "static_query" in k:
+            #         newk = k.replace("static_query", "query_feat")
+            #     if newk != k:
+            #         state_dict[newk] = state_dict[k]
+            #         del state_dict[k]
+            #         scratch = False
 
             if not scratch:
                 logger.warning(

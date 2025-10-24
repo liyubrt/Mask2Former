@@ -28,15 +28,15 @@ class PerPixelBaselineHead(nn.Module):
             # Do not warn if train from scratch
             scratch = True
             logger = logging.getLogger(__name__)
-            for k in list(state_dict.keys()):
-                newk = k
-                if "sem_seg_head" in k and not k.startswith(prefix + "predictor"):
-                    newk = k.replace(prefix, prefix + "pixel_decoder.")
-                    # logger.warning(f"{k} ==> {newk}")
-                if newk != k:
-                    state_dict[newk] = state_dict[k]
-                    del state_dict[k]
-                    scratch = False
+            # for k in list(state_dict.keys()):
+            #     newk = k
+            #     if "sem_seg_head" in k and not k.startswith(prefix + "predictor"):
+            #         newk = k.replace(prefix, prefix + "pixel_decoder.")
+            #         # logger.warning(f"{k} ==> {newk}")
+            #     if newk != k:
+            #         state_dict[newk] = state_dict[k]
+            #         del state_dict[k]
+            #         scratch = False
 
             if not scratch:
                 logger.warning(
@@ -133,15 +133,15 @@ class PerPixelBaselinePlusHead(PerPixelBaselineHead):
             # Do not warn if train from scratch
             scratch = True
             logger = logging.getLogger(__name__)
-            for k in list(state_dict.keys()):
-                newk = k
-                if "sem_seg_head" in k and not k.startswith(prefix + "predictor"):
-                    newk = k.replace(prefix, prefix + "pixel_decoder.")
-                    logger.debug(f"{k} ==> {newk}")
-                if newk != k:
-                    state_dict[newk] = state_dict[k]
-                    del state_dict[k]
-                    scratch = False
+            # for k in list(state_dict.keys()):
+            #     newk = k
+            #     if "sem_seg_head" in k and not k.startswith(prefix + "predictor"):
+            #         newk = k.replace(prefix, prefix + "pixel_decoder.")
+            #         logger.debug(f"{k} ==> {newk}")
+            #     if newk != k:
+            #         state_dict[newk] = state_dict[k]
+            #         del state_dict[k]
+            #         scratch = False
 
             if not scratch:
                 logger.warning(
